@@ -1,0 +1,104 @@
+/*PAGINA CREAR PRODUCTO*/
+/* Franja de título principal idéntica a la de detalle de producto */
+.title-crear-producto {
+    background-color: #008b94; /* Color turquesa de la marca */
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 0;
+    margin: 0 0 30px 0;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Contenedor centralizado con aspecto de tarjeta */
+.crear-producto-container {
+    display: flex;
+    justify-content: center;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    padding: 0 20px;
+}
+
+.form-crear-producto {
+    background: #ffffff;
+    padding: 30px 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e0e0e0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Estilo para los párrafos que genera Django con form.as_p */
+.form-fields-wrapper p {
+    margin-bottom: 20px;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 14px;
+    color: #333333;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Etiquetas de los campos del formulario */
+.form-fields-wrapper label {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* Estilo profesional para inputs y selects que genera Django */
+.form-fields-wrapper input[type="text"],
+.form-fields-wrapper input[type="number"],
+.form-fields-wrapper input[type="email"],
+.form-fields-wrapper input[type="password"],
+.form-fields-wrapper select,
+.form-fields-wrapper textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333333;
+    background-color: #f8fafc;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto al hacer foco en los inputs */
+.form-fields-wrapper input:focus,
+.form-fields-wrapper select:focus,
+.form-fields-wrapper textarea:focus {
+    outline: none;
+    border-color: #008b94;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 139, 148, 0.15);
+}
+
+/* Contenedor y diseño del botón Guardar */
+.acciones-form {
+    margin-top: 30px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.boton-guardar-producto {
+    background-color: #008b94;
+    color: #ffffff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.boton-guardar-producto:hover {
+    background-color: #006d75;
+    transform: translateY(-2px);
+}

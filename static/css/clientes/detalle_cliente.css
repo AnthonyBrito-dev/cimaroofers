@@ -1,0 +1,91 @@
+/*PAGINA DETALLE DE CLIENTE*/
+/* 1. Franja de título principal (Banner turquesa corporativo) */
+.title-detalle-cliente {
+    background-color: #008b94;
+    color: #ffffff;
+    text-align: center;
+    padding: 35px 0;
+    margin: 0 0 30px 0;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* 2. Contenedor principal en forma de tarjeta para los datos del cliente */
+.container-detalle-cliente {
+    background: #ffffff;
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+    padding: 30px 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e0e0e0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 3. Estilo para cada párrafo o campo de información dentro de la tarjeta */
+.container-detalle-cliente p {
+    margin: 0;
+    padding: 12px 16px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 15px;
+    color: #333333;
+    font-weight: 500;
+}
+
+/* 4. Contenedor para alinear los botones de acción (Actualizar y Eliminar) */
+.botones-detalle-cliente {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.botones-detalle-cliente li {
+    flex: 1;
+}
+
+/* Estilos comunes para los botones / enlaces */
+.boton-actualizar-cliente, 
+.boton-eliminar-cliente {
+    display: block;
+    text-align: center;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Botón Actualizar (Color turquesa corporativo) */
+.boton-actualizar-cliente {
+    background-color: #008b94;
+}
+
+.boton-actualizar-cliente:hover {
+    background-color: #006d75;
+    transform: translateY(-2px);
+}
+
+/* Botón Eliminar (Color oscuro/alerta corporativo) */
+.boton-eliminar-cliente {
+    background-color: #346878;
+}
+
+.boton-eliminar-cliente:hover {
+    background-color: #264e5c;
+    transform: translateY(-2px);
+}

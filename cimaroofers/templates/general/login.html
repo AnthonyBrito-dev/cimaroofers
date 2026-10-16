@@ -1,0 +1,23 @@
+{% extends "general/layout.html" %}
+{% load static %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/general/login.css' %}">{% endblock %}
+{% block head_title %}Pagina login{% endblock %}
+
+{% block page_content %}
+    <div class="container-inicio-sesion">
+        <h1 class="title-inicio">Inicio de sesión</h1>
+
+        <form action="" method="post">
+        {% csrf_token %}
+            <div class="form-inicio">
+                <p class="nombre-usuario-login"><label>Nombre de Usuario</label>{{ form.username }}</p>
+                <p class="contraseña-login"><label>Contraseña</label>{{ form.password }}</p>
+            </div>
+
+            <div class="container-boton-sesion">
+                <button class="boton-inicio-sesion">Iniciar sesión</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

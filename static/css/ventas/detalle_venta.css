@@ -1,0 +1,151 @@
+/*PAGINA PROFORMA O VENTAS*/
+/* 1. Franja de título principal (Banner turquesa corporativo) */
+.title-detalle-venta {
+    background-color: #008b94;
+    color: #ffffff;
+    text-align: center;
+    padding: 35px 0;
+    margin: 0 0 30px 0;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* 2. Contenedor principal de la tarjeta de detalle */
+.container-detalle-venta {
+    background: #ffffff;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    padding: 30px 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e0e0e0;
+    box-sizing: border-box;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    color: #333333;
+}
+
+/* 3. Encabezados y textos generales de la venta */
+.codigo-venta {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 12px;
+}
+
+.container-detalle-venta p {
+    margin: 0 0 12px 0;
+    padding: 10px 14px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Resaltar el precio total de venta */
+.container-detalle-venta > p:last-of-type {
+    background-color: #e6f4f5;
+    border-color: #008b94;
+    color: #006d75;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* 4. Sección de Productos */
+.lista-productos-venta {
+    margin-top: 25px;
+    margin-bottom: 25px;
+    border-top: 2px solid #f1f5f9;
+    padding-top: 20px;
+}
+
+.subtitle-productos {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.seleccionar-productos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Estilo para el nombre de cada producto en la lista */
+.seleccionar-productos h4 {
+    margin: 10px 0 5px 0;
+    font-size: 15px;
+    color: #008b94;
+    font-weight: bold;
+}
+
+/* Estilo para los elementos de detalle de cada producto (Cantidad, Precio, Subtotal) */
+.seleccionar-productos li {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 14px;
+    color: #475569;
+    margin-left: 15px;
+}
+
+/* 5. Botones de acción (Descargar PDF y Eliminar) */
+.eliminar-descargar-venta {
+    list-style: none;
+    padding: 0;
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.eliminar-descargar-venta li {
+    flex: 1;
+    min-width: 200px;
+}
+
+.eliminar-descargar-venta a {
+    display: block;
+    text-align: center;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Botón de descargar proforma PDF (Turquesa corporativo) */
+.eliminar-descargar-venta li:first-child a {
+    background-color: #008b94;
+}
+
+.eliminar-descargar-venta li:first-child a:hover {
+    background-color: #006d75;
+    transform: translateY(-2px);
+}
+
+/* Botón de eliminar venta (Tono oscuro/alerta corporativo) */
+.eliminar-descargar-venta li:last-child a {
+    background-color: #346878;
+}
+
+.eliminar-descargar-venta li:last-child a:hover {
+    background-color: #264e5c;
+    transform: translateY(-2px);
+}

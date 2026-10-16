@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Proforma No. {{ venta.codigo_proforma }}</title>
+    <link rel="stylesheet" href="{% static 'css/proforma.css' %}">
+
+</head>
+<body>
+
+    <div class="document-container">
+
+        <!-- COLUMNA LATERAL CON BLOQUE CIAN -->
+        <div class="sidebar-column">
+            <div class="sidebar-line"></div>
+            <div class="sidebar-cyan-block"></div>
+        </div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="main-content">
+
+            <!-- CABECERA -->
+            <div class="header-section">
+                <div class="company-info">
+                    <div class="company-name">CHRISTIAN P. SANTOS C.</div>
+                    <p>RUC: 1716266810001</p>
+                    <p>Tlfn: 096 024 3138</p>
+                </div>
+                <div class="company-logo-cell">
+                    <img src="{% static 'images/logo_cima.png' %}" alt="CIMA Roofers" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="logo-fallback-wrapper">
+                        <div class="logo-fallback"><span class="logo-fallback-c">C</span>IMA roofers</div>
+                        <div class="logo-subtext">impermeabilización y techos</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CUERPO DE LA PROFORMA -->
+            <div class="body-section">
+
+                <!-- FECHA A LA DERECHA -->
+                <div class="date-container">
+                    Quito, {{ venta.fecha|date:"d \d\e F \d\e Y" }}
+                </div>
+
+                <!-- NÚMERO DE PROFORMA Y CLIENTE -->
+                <div class="proforma-no">
+                    Proforma No. {{ venta.codigo_proforma }}
+                </div>
+
+                <!-- ATENCIÓN Y REFERENCIA -->
+                <div class="meta-row">
+                    <div class="meta-label">Atención:</div>
+                    <div class="meta-value">{{ venta.cliente.nombre }}</div>
+                </div>
+
+                <div class="meta-row">
+                    <div class="meta-label">Sector:</div>
+                    <div class="meta-value">{{ venta.cliente.direccion }}</div>
+                </div>
+
+                <div class="meta-row">
+                    <div class="meta-label">Referencia:</div>
+                    <div class="meta-value">{{ venta.referencia }}</div>
+                </div>
+
+                <!-- TEXTO INTRODUCTORIO -->
+                <div class="intro-text">
+                    En atención a lo solicitado, a continuación me permito detallar la cotización en base a los trabajos de referencia:
+                </div>
+
+                <!-- TABLA DE PRODUCTOS -->
+                <table class="items-table">
+                    <thead>
+                        <tr class="table-title-row">
+                            <th colspan="6">{{ venta.referencia }}</th>
+                        </tr>
+                        <tr class="table-header-row">
+                            <th class="col-item">ITEM</th>
+                            <th class="col-desc">DESCRIPCIÓN</th>
+                            <th class="col-cant">CANTIDAD</th>
+                            <th class="col-unid">UNIDAD</th>
+                            <th class="col-precio">PRECIO U ($)</th>
+                            <th class="col-total">PRECIO TOTAL ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for detalle in venta.detalleventa_set.all %}
+                        <tr>
+                            <td class="col-item">{{ detalle.producto.codigo|default:forloop.counter }}</td>
+                            <td class="col-desc">{{ detalle.producto.nombre }}</td>
+                            <td class="col-cant">{{ detalle.cantidad }}</td>
+                            <td class="col-unid">{{ detalle.producto.unidad|default:"ROLLO" }}</td>
+                            <td class="col-precio">{{ detalle.precio_unitario }}</td>
+                            <td class="col-total">{{ detalle.subtotal }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="empty-table-msg">No hay productos registrados en esta proforma.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="5" class="total-label">TOTAL:</td>
+                            <td class="total-value">{{ venta.total_venta }}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <!-- CONDICIONES -->
+                <div class="conditions-section">
+                    <div class="condition-line">- VIGENCIA DE LA COTIZACIÓN 7 DÍAS.</div>
+                    <div class="condition-line">- PRECIOS INCLUYEN IVA.</div>
+                    <div class="condition-line">- PAGO CON TARJETA, AGREGA UN 8% DE COMISIÓN.</div>
+                </div>
+
+                <!-- TEXTO ADICIONAL / OBSERVACIONES -->
+                {% if venta.observaciones %}
+                <div class="observaciones-section">
+                    {{ venta.observaciones|linebreaks }}
+                </div>
+                {% endif %}
+
+                <!-- FIRMA -->
+                <div class="signature-section">
+                    <div class="signature-title">Atentamente:</div>
+                    <div class="signature-name">Arq. Christian Santos</div>
+                    <div class="signature-company">CIMAROOFERS S.A.S.</div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
+

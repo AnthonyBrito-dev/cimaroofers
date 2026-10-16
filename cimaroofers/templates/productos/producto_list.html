@@ -1,0 +1,49 @@
+{% extends "general/layout.html" %}
+{% load static %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/productos/lista_productos.css' %}">{% endblock %}
+
+{% block head_title %}productos{% endblock %}
+
+{% block page_content %}
+
+    <div class="header-productos">
+        <h1 class="title-lista-productos">Lista de Productos</h1>
+        <div class="buscar-crear-productos">
+            <input class="input-buscar-productos" type="text" id="buscador" placeholder="Buscar productos...">
+            <li><a href={% url "productos:producto_create" %}>Crear Nuevo Producto</a></li>
+        </div>
+    </div>
+
+    <ul id="lista-productos">
+        {% for producto in productos %}
+            <li class="producto-filtrable">
+                {% if producto.imagen_producto %}
+                    <picture>
+                        <img src="{{ producto.imagen_producto.url }}" alt='' width=100rem height=150rem>
+                    </picture>
+                {% endif %}
+                <a href={% url "productos:producto_detail" producto.codigo %}>{{ producto.nombre }}</a>
+            </li>
+        {% empty %}
+            <li>No hay productos registrados.</li>
+        {% endfor %}
+    </ul>
+
+    <script>
+        document.getElementById('buscador').addEventListener('input', function() {
+        const query = this.value.toLowerCase();
+        const productos = document.querySelectorAll('.producto-filtrable');
+
+        productos.forEach(producto => {
+            const textoProducto = producto.textContent.toLowerCase();
+            
+            if (textoProducto.includes(query)) {
+                producto.style.display = ''; 
+            } else {
+                producto.style.display = 'none';
+            }
+            });
+        });
+    </script>
+{% endblock %}

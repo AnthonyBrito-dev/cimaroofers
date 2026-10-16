@@ -1,0 +1,128 @@
+/*PAGINA DETALLE DE PRODUCTO*/
+/* Franja de título principal */
+.title-detalle-producto {
+    background-color: #008b94; /* Color turquesa de la marca */
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 0;
+    margin: 0 0 30px 0;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Contenedor principal en dos columnas (simulando un grid flexible) */
+.detalle-producto-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+}
+
+/* Estilo para la tarjeta contenedora de la imagen */
+.imagen-producto {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e0e0e0;
+    flex: 1;
+    min-width: 350px;
+    max-width: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.imagen-producto img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+/* Panel derecho con los datos y precios */
+.info-producto-panel {
+    flex: 1;
+    min-width: 350px;
+    max-width: 550px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Tarjetas individuales para cada bloque de información */
+.unidad-producto, 
+.precio-maximo, 
+.precio-piso, 
+.precio-vendedor,
+.codigo-producto {
+    background: #ffffff;
+    padding: 15px 20px;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 14px;
+    color: #333333;
+    margin: 0;
+}
+
+/* Estilo específico para resaltar los precios */
+.precio-maximo, .precio-piso, .precio-vendedor {
+    font-weight: bold;
+}
+
+/* Contenedor para los botones de acción (Actualizar y Eliminar) */
+.acciones-producto {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+
+.acciones-producto li {
+    flex: 1;
+}
+
+/* Estilos de los botones de Actualizar y Eliminar */
+.boton-actualizar-producto, 
+.boton-eliminar-producto {
+    display: block;
+    text-align: center;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+/* Botón Actualizar (Color turquesa) */
+.boton-actualizar-producto {
+    background-color: #008b94;
+}
+
+.boton-actualizar-producto:hover {
+    background-color: #006d75;
+    transform: translateY(-2px);
+}
+
+/* Botón Eliminar (Color rojo/oscuro de alerta) */
+.boton-eliminar-producto {
+    background-color: #346878; /* O un tono rojo/gris acorde a tu paleta */
+}
+
+.boton-eliminar-producto:hover {
+    background-color: #264e5c;
+    transform: translateY(-2px);
+}

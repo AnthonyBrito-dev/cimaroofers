@@ -1,0 +1,13 @@
+{% extends "general/layout.html" %}
+{% load static %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/general/home.css' %}">{% endblock %}
+
+{% block head_title %}Página Home{% endblock %}
+
+{% block page_content %}
+    <h1 class="title-home">Home</h1>
+    <img src="{% static 'images/principal_home.jpg' %}" alt="logo-cimaroofers" class="img-main">
+    <div class="img-principal">
+    </div>
+{% endblock %}

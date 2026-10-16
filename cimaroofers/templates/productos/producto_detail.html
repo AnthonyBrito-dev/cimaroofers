@@ -1,0 +1,35 @@
+{% extends "general/layout.html" %}
+{% load static %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/productos/detalle_productos.css' %}">{% endblock %}
+
+{% block head_title %}Página detalle de Producto{% endblock %}
+
+{% block page_content %}
+    <h1 class="title-detalle-producto">{{ producto.nombre }}</h1>
+    
+    <div class="detalle-producto-container">
+        <!-- Columna Izquierda: Imagen -->
+        {% if producto.imagen_producto %}
+            <article class="imagen-producto">
+                <picture>
+                    <img src="{{ producto.imagen_producto.url }}" alt='{{ producto.nombre }}'>
+                </picture>
+            </article>
+        {% endif %}
+
+        <!-- Columna Derecha: Información y Botones -->
+        <div class="info-producto-panel">
+            <p class="codigo-producto"><strong>Codigo:</strong> {{ producto.codigo }}</p>
+            <p class="unidad-producto"><strong>Unidad:</strong> {{ producto.unidad }}</p>
+            <p class="precio-maximo">Precio Máximo de Venta: ${{ producto.precio_maximo }}</p>
+            <p class="precio-piso">Precio Piso de Venta: ${{ producto.precio_piso }}</p>
+            <p class="precio-vendedor">Precio a Vendedor: ${{ producto.precio_vendedores }}</p>
+
+            <ul class="acciones-producto">
+                <li><a class="boton-actualizar-producto" href="{% url 'productos:producto_update' producto.pk %}">Actualizar</a></li>
+                <li><a class="boton-eliminar-producto" href="{% url 'productos:producto_delete' producto.pk %}">Eliminar</a></li>
+            </ul>
+        </div>
+    </div>
+{% endblock %}

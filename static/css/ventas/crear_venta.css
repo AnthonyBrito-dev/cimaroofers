@@ -1,0 +1,177 @@
+/*PAGINA CREAR VENTA O PROFORMA*/
+/* 1. Franja de título principal (Banner turquesa corporativo) */
+.title-crear-venta {
+    background-color: #008b94;
+    color: #ffffff;
+    text-align: center;
+    padding: 35px 0;
+    margin: 0 0 30px 0;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* 2. Contenedor principal tipo tarjeta centralizada */
+.container-crear-venta {
+    display: flex;
+    justify-content: center;
+    max-width: 900px;
+    margin: 0 auto 50px auto;
+    padding: 0 20px;
+}
+
+.form-crear-venta {
+    background: #ffffff;
+    padding: 35px 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e0e0e0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Instrucción de la fecha */
+.instruccion-fecha {
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+/* 3. Campos principales generados por Django (form.as_p) */
+.form-main-fields p {
+    margin-bottom: 20px;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 14px;
+    color: #333333;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-main-fields label {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* Inputs, selects y textareas principales */
+.form-main-fields input[type="text"],
+.form-main-fields input[type="number"],
+.form-main-fields input[type="date"],
+.form-main-fields select,
+.form-main-fields textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333333;
+    background-color: #f8fafc;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-main-fields input:focus,
+.form-main-fields select:focus,
+.form-main-fields textarea:focus {
+    border-color: #008b94;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 139, 148, 0.15);
+}
+
+/* 4. Sección de Detalles de Productos (Formset) */
+.productos-section-wrapper {
+    margin-top: 35px;
+    border-top: 2px solid #f1f5f9;
+    padding-top: 25px;
+}
+
+.subtitle-productos-venta {
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.formset-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Cada fila/bloque de producto en el formset */
+.formset-row {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.formset-row p {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 13px;
+    color: #333333;
+}
+
+.formset-row label {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.formset-row input, 
+.formset-row select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #ffffff;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.formset-row input:focus, 
+.formset-row select:focus {
+    border-color: #008b94;
+    box-shadow: 0 0 0 3px rgba(0, 139, 148, 0.15);
+}
+
+/* 5. Contenedor y diseño del botón de guardar venta */
+.acciones-crear-venta {
+    margin-top: 35px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.boton-guardar-venta {
+    background-color: #008b94;
+    color: #ffffff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.boton-guardar-venta:hover {
+    background-color: #006d75;
+    transform: translateY(-2px);
+}

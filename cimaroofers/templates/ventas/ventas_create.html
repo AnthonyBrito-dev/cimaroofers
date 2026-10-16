@@ -1,0 +1,39 @@
+{% extends "general/layout.html" %}
+{% load static %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/ventas/crear_venta.css' %}">{% endblock %}
+
+{% block head_title %}Pagina Crear Ventas{% endblock %}
+
+{% block page_content %}
+    <h1 class="title-crear-venta">Crear Nueva Venta</h1>
+    
+    <div class="container-crear-venta">
+        <form method="post" class="form-crear-venta">
+            {% csrf_token %}
+            
+            <p class="instruccion-fecha">Introduce la fecha en formato año-mes-día</p>
+            
+            <div class="form-main-fields">
+                {{ form.as_p }}
+            </div>
+
+            <div class="productos-section-wrapper">
+                <h3 class="subtitle-productos-venta">Detalles de Productos</h3>
+                {{ formset.management_form }}
+                
+                <div class="formset-container">
+                    {% for inline_form in formset %}
+                        <div class="formset-row">
+                            {{ inline_form.as_p }}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="acciones-crear-venta">
+                <button type="submit" class="boton-guardar-venta">Guardar Venta</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

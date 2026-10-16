@@ -1,0 +1,42 @@
+{% extends "general/layout.html" %}
+{% load static %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/ventas/detalle_venta.css' %}">{% endblock %}
+
+{% block head_title %}Página detalle de Venta{% endblock %}
+
+{% block page_content %}
+    <h1 class="title-detalle-venta">Detalles de la Venta</h1>
+
+    <div class="container-detalle-venta">
+        <h2 class="codigo-venta">Venta ID N°: {{ venta.id }} | Proforma: {{ venta.codigo_proforma }}</h2>
+        <p class="fecha-venta">Fecha de Venta: {{ venta.fecha|date:"d/m/Y" }}</p>
+        <p class="seleccionar-cliente">Cliente: {{ venta.cliente }}</p>
+        <p class="referencia-venta">Referencia: {{ venta.referencia }}</p>
+        {% if venta.observaciones %}
+        <p class="observaciones-venta">Observaciones: {{ venta.observaciones }}</p>
+        {% endif %}
+        <p>Precio Total de Venta: ${{ venta.total_venta }}</p>
+
+        <div class="lista-productos-venta">
+            <h3 class="subtitle-productos">Productos</h3>
+            <ul class="seleccionar-productos">
+                {% for detalle in venta.detalleventa_set.all %}
+                    <h4>{{ detalle.producto.nombre }}</h4>
+                    <li>Cantidad: {{ detalle.cantidad }}</li> 
+                    <li>Precio Unitario: ${{ detalle.precio_unitario }}</li> 
+                    <li>Subtotal: ${{ detalle.subtotal }}</li>
+                {% empty %}
+                    <li>Esta venta no tiene productos registrados.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <ul class="eliminar-descargar-venta">
+            <li><a href="{% url 'ventas:proforma_pdf' venta.pk %}" target="_blank">📄 Descargar / Imprimir Proforma PDF</a></li>
+            <li><a href="{% url 'ventas:ventas_delete' venta.pk %}">Eliminar Venta</a></li>
+        </ul>
+        
+    </div>
+
+{% endblock %}

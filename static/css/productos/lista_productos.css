@@ -1,0 +1,86 @@
+/*PAGINA LISTA DE PRODUCTOS*/
+.header-productos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: linear-gradient(135deg, #1187B0, #008B94);
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 24px;
+    padding: 25px 15px;
+    color: white;
+}
+
+
+.input-buscar-productos {
+    width: 20em;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.buscar-crear-productos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7em;
+    padding-bottom: 10px;
+}
+
+.buscar-crear-productos {
+    list-style: none;
+}
+
+.buscar-crear-productos li a {
+    display: inline-block;
+    background-color: #d99b00;
+    color: #ffffff;
+    padding: 12px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    white-space: nowrap;
+}
+
+.buscar-crear-productos li a:hover {
+    background-color: #b88200;
+    transform: translateY(-2px);
+}
+
+#lista-productos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2em;
+    list-style: none;
+}
+
+#lista-productos li{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    gap: 2em;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+#lista-productos li a{
+    text-decoration: none;
+    color: rgb(0, 0, 0);
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+#lista-productos li:hover {
+    transition: transform 0.3s ease;
+    transform: scale(1.1);
+}
+
+#lista-productos li a:hover {
+    color: #0187B0;
+}

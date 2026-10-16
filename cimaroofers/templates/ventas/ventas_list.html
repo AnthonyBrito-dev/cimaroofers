@@ -1,0 +1,103 @@
+{% extends "general/layout.html" %}
+{% load static %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/ventas/lista_ventas.css' %}">{% endblock %}
+
+{% block head_title %}Ventas{% endblock %}
+
+{% block page_content %}
+
+    <div class="header-lista-ventas">
+        <h1>Ventas y Proformas</h1>
+        <li class="enlace-crear-venta"><a href="{% url 'ventas:ventas_create' %}">Crear Nueva Proforma / Venta</a></li>
+    </div>
+
+    <div class="container-lista-ventas">
+
+        <!-- Inputs de rango de fechas -->
+        <div class="fecha-desde-hasta">
+            <label for="fecha-desde">Desde:</label>
+            <input type="date" id="fecha-desde">
+
+            <label for="fecha-hasta" style="margin-left: 15px;">Hasta:</label>
+            <input type="date" id="fecha-hasta">
+
+            <button type="button" id="limpiar-filtro" style="margin-left: 15px;">Mostrar todas</button>
+        </div>
+
+        <!-- Tabla moderna de ventas y proformas -->
+        <div class="tabla-ventas-wrapper">
+            <table class="tabla-ventas">
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Total</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody class="detalles-venta">
+                    {% for venta in ventas %}
+                        <tr class="venta-filtrable" data-fecha="{{ venta.fecha|date:'Y-m-d' }}">
+                            <td class="cliente-col">{{ venta.cliente }}</td>
+                            <td class="total-col">${{ venta.total_venta }}</td>
+                            <td class="fecha-col">{{ venta.fecha|date:"d/m/Y" }}</td>
+                            <td class="acciones-col">
+                                <a href="{% url 'ventas:ventas_detail' venta.pk %}" class="btn-detalle">Ver detalle</a>
+                                <a href="{% url 'ventas:proforma_pdf' venta.pk %}" target="_blank" class="btn-pdf">📄 PDF</a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4" class="no-ventas">No hay ventas o proformas registradas.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <script>
+        const fechaDesde = document.getElementById('fecha-desde');
+        const fechaHasta = document.getElementById('fecha-hasta');
+        const limpiarBtn = document.getElementById('limpiar-filtro');
+        const ventas = document.querySelectorAll('.venta-filtrable');
+
+        function filtrarPorRango() {
+            const desde = fechaDesde.value; // Formato "YYYY-MM-DD" o vacío
+            const hasta = fechaHasta.value; // Formato "YYYY-MM-DD" o vacío
+
+            ventas.forEach(venta => {
+                const fechaVenta = venta.getAttribute('data-fecha'); // Formato "YYYY-MM-DD"
+
+                // Si el campo 'desde' está vacío, pasa la validación. Si tiene fecha, compara si es mayor o igual.
+                const cumpleDesde = !desde || fechaVenta >= desde;
+                
+                // Si el campo 'hasta' está vacío, pasa la validación. Si tiene fecha, compara si es menor o igual.
+                const cumpleHasta = !hasta || fechaVenta <= hasta;
+
+                // Se muestra solo si cumple con ambos límites del rango
+                if (cumpleDesde && cumpleHasta) {
+                    venta.style.display = '';
+                } else {
+                    venta.style.display = 'none';
+                }
+            });
+        }
+
+        // Escucha cambios en ambos inputs de fecha
+        fechaDesde.addEventListener('change', filtrarPorRango);
+        fechaHasta.addEventListener('change', filtrarPorRango);
+
+        // Botón para limpiar los filtros y volver a mostrar todo
+        limpiarBtn.addEventListener('click', function() {
+            fechaDesde.value = '';
+            fechaHasta.value = '';
+            ventas.forEach(venta => {
+                venta.style.display = '';
+            });
+        });
+    </script>
+
+{% endblock %}

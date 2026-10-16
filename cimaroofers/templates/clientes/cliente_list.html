@@ -1,0 +1,43 @@
+{% extends "general/layout.html" %}
+{% load static %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/clientes/lista_clientes.css' %}">{% endblock %}
+
+{% block head_title %}clientes{% endblock %}
+
+{% block page_content %}
+    <div class="header-clientes">
+        <h1 class="title-lista-clientes">Lista de Clientes</h1>
+        <div class="buscar-clientes">
+            <input type="text" id="buscador" placeholder="Buscar clientes...">
+            <li><a href={% url "clientes:cliente_create" %}>Crear Nuevo Cliente</a></li>
+        </div>
+    </div>
+    
+    <ul id="lista-clientes">
+        {% for cliente in clientes %}
+            <li class="cliente-filtrable">
+                <a href={% url "clientes:cliente_detail" cliente.pk %}>{{ cliente.nombre }}</a>
+            </li>
+        {% empty %}
+            <li class="clientes-none">No hay clientes registrados.</li>
+        {% endfor %}
+    </ul>
+
+    <script>
+        document.getElementById('buscador').addEventListener('input', function() {
+        const query = this.value.toLowerCase();
+        const clientes = document.querySelectorAll('.cliente-filtrable');
+
+        clientes.forEach(cliente => {
+            const textoCliente = cliente.textContent.toLowerCase();
+            
+            if (textoCliente.includes(query)) {
+                cliente.style.display = ''; 
+            } else {
+                cliente.style.display = 'none';
+            }
+            });
+        });
+    </script>
+{% endblock %}

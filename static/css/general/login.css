@@ -1,0 +1,102 @@
+/*PAGINA LOGIN*/
+/* 1. Contenedor principal de la página de login (Centrado vertical y horizontalmente) */
+.container-inicio-sesion {
+    max-width: 480px;
+    margin: 60px auto;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e0e0e0;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* 2. Franja de título principal (Banner turquesa corporativo) */
+.title-inicio {
+    background-color: #008b94;
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 20px;
+    margin: 0 0 30px 0;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* 3. Estructura del formulario */
+.container-inicio-sesion form {
+    padding: 0 40px 40px 40px;
+}
+
+/* Campos de usuario y contraseña */
+.form-inicio {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-inicio p {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 14px;
+    color: #333333;
+}
+
+.form-inicio label {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* Inputs de texto y contraseña generados por Django */
+.form-inicio input[type="text"],
+.form-inicio input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333333;
+    background-color: #f8fafc;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-inicio input[type="text"]:focus,
+.form-inicio input[type="password"]:focus {
+    border-color: #008b94;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 139, 148, 0.15);
+}
+
+/* 4. Contenedor y diseño del botón de inicio de sesión */
+.container-boton-sesion {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.boton-inicio-sesion {
+    width: 100%;
+    background-color: #008b94;
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.boton-inicio-sesion:hover {
+    background-color: #006d75;
+    transform: translateY(-2px);
+}

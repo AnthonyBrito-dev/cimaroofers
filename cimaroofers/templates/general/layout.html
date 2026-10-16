@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/general/estilos_base.css' %}">
+    {% block extra_css %}{% endblock %}
+    <title>{% block head_title %}Título base{% endblock %}</title>
+</head>
+<body>
+    <div class="container">
+        {% include '_includes/_menu_principal.html' %}
+    
+        {% block page_content %}{% endblock %}
+    </div>
+</body>
+</html>

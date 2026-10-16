@@ -1,0 +1,24 @@
+{% extends "general/layout.html" %}
+{% load static %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/productos/actualizar_producto.css' %}">{% endblock %}
+
+{% block head_title %}Página Actualizar Producto{% endblock %}
+
+{% block page_content %}
+    <h1 class="title-update-producto">Actualizar Producto</h1>
+    
+    <div class="update-producto-container">
+        <form method="post" enctype="multipart/form-data" class="form-update-producto">
+            {% csrf_token %}
+            
+            <div class="form-update-fields">
+                {{ form.as_p }}
+            </div>
+
+            <div class="acciones-update-form">
+                <button type="submit" class="boton-guardar-update">Guardar Cambios</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

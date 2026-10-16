@@ -1,0 +1,24 @@
+{% extends "general/layout.html" %}
+{% load static %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/clientes/crear_cliente.css' %}">{% endblock %}
+
+{% block head_title %}Página Creacion de Cliente{% endblock %}
+
+{% block page_content %}
+    <h1 class="title-crear-cliente">Crear Nuevo Cliente</h1>
+
+    <div class="container-crear-cliente">
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="fields-crear-cliente">
+                {{ form.as_p }}
+            </div>
+            
+            <div class="container-boton-cliente">
+                <button type="submit" class="boton-guardar-producto">Guardar</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

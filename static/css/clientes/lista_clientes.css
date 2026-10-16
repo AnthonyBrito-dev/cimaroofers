@@ -1,0 +1,139 @@
+/*PAGINA LISTA DE CLIENTES*/
+/* 1. Franja de título principal (Banner turquesa corporativo) */
+.title-lista-clientes {
+    background-color: #008b94;
+    color: #ffffff;
+    text-align: center;
+    padding: 35px 0;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 44px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* 2. Contenedor general del encabezado para alinear buscador y botón */
+.header-clientes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+    background-color: #008b94;
+    padding-bottom: 30px;
+}
+
+/* 3. Subcontenedor para la barra de búsqueda y el enlace/botón de creación */
+.buscar-clientes {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 700px;
+}
+
+/* 4. Estilo para el input de búsqueda */
+#buscador {
+    flex: 1;
+    min-width: 280px;
+    padding: 12px 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #333333;
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#buscador:focus {
+    border-color: #008b94;
+    box-shadow: 0 0 0 3px rgba(0, 139, 148, 0.15);
+}
+
+/* 5. Estilo del elemento <li> que envuelve el enlace de crear nuevo cliente */
+.buscar-clientes li {
+    list-style: none;
+}
+
+/* 6. Estilo del botón / enlace "Crear Nuevo Cliente" (Tono dorado/naranja corporativo) */
+.buscar-clientes li a {
+    display: inline-block;
+    background-color: #d99b00;
+    color: #ffffff;
+    padding: 12px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    white-space: nowrap;
+}
+
+.buscar-clientes li a:hover {
+    background-color: #b88200;
+    transform: translateY(-2px);
+}
+
+/* 7. Contenedor principal de la lista de clientes en formato Grid flexible (Tarjetas) */
+#lista-clientes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px 50px 20px;
+    list-style: none;
+}
+
+/* 8. Tarjetas individuales para cada cliente */
+.cliente-filtrable {
+    background-color: #eeece7;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    width: 220px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cliente-filtrable:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Enlaces dentro de cada tarjeta de cliente */
+.cliente-filtrable a {
+    display: block;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    text-decoration: none;
+    color: #008b94;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+    word-break: break-word;
+}
+
+.cliente-filtrable a:hover {
+    color: #015056;
+}
+
+/* 9. Estilo cuando no hay clientes registrados */
+.clientes-none {
+    text-align: center;
+    color: #666666;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 16px;
+    width: 100%;
+    padding: 20px;
+    list-style: none;
+}

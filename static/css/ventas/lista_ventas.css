@@ -1,0 +1,204 @@
+/*PAGINA LISTA DE VENTAS*/
+/* 1. Contenedor principal */
+.container-lista-ventas {
+    max-width: 1200px;
+    margin: 0 auto 50px auto;
+    padding: 0 20px;
+}
+
+/* 2. Cabecera y Banner turquesa corporativo */
+.header-lista-ventas{
+    background-color: #008b94;
+    color: #ffffff;
+    text-align: center;
+    padding: 15px 0;
+    margin: 0 0 20px 0;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 8px;
+}
+
+/*Div de filtro de fechas*/
+.fecha-desde-hasta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 50px 0;
+}
+
+/* Botón de crear venta (Dorado/Naranja corporativo) */
+.enlace-crear-venta {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.enlace-crear-venta a {
+    display: inline-block;
+    background-color: #d99b00;
+    color: #ffffff;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.enlace-crear-venta a:hover {
+    background-color: #b88200;
+    transform: translateY(-2px);
+}
+
+/* 3. Contenedor de filtros de fecha */
+.filtros-fecha-container {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e0e0e0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.filtros-fecha-container label {
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-weight: bold;
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+.filtros-fecha-container input[type="date"] {
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333333;
+    background-color: #f8fafc;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.filtros-fecha-container input[type="date"]:focus {
+    border-color: #008b94;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 139, 148, 0.15);
+}
+
+#limpiar-filtro {
+    background-color: #346878;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#limpiar-filtro:hover {
+    background-color: #264e5c;
+    transform: translateY(-2px);
+}
+
+/* 4. Estilo de la Tabla Moderna */
+.tabla-ventas-wrapper {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e0e0e0;
+    overflow: hidden;
+}
+
+.tabla-ventas {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    text-align: left;
+}
+
+.tabla-ventas th {
+    background-color: #f1f5f9;
+    color: #1e293b;
+    font-weight: bold;
+    padding: 16px 20px;
+    font-size: 14px;
+    border-bottom: 2px solid #cbd5e1;
+}
+
+.tabla-ventas td {
+    padding: 16px 20px;
+    font-size: 14px;
+    color: #333333;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Efecto hover en filas de la tabla */
+.tabla-ventas tbody tr.venta-filtrable:hover {
+    background-color: #f8fafc;
+}
+
+/* Alineaciones y estilos específicos de columnas */
+.cliente-col {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.total-col {
+    font-weight: bold;
+    color: #008b94;
+}
+
+.acciones-col {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Botones de acción dentro de la tabla */
+.btn-detalle {
+    background-color: #008b94;
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.btn-detalle:hover {
+    background-color: #006d75;
+}
+
+.btn-pdf {
+    background-color: #346878;
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.btn-pdf:hover {
+    background-color: #264e5c;
+}
+
+.no-ventas {
+    text-align: center;
+    color: #666666;
+    padding: 30px;
+}

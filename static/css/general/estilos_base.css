@@ -1,0 +1,42 @@
+/* Contenedor principal del menú estilo barra de navegación */
+.menu-principal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #ffffff;
+    padding: 10px 80px 20px 80px;
+    list-style: none;
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Ajuste del tamaño y proporción del logotipo de CIMA Roofers */
+.menu-principal .logo-img {
+    height: 45px;
+    width: auto;
+    object-fit: contain;
+    padding-right: 20%;
+}
+
+/* Estilo general para los elementos de la lista */
+.menu-principal li {
+    margin: 0 5px;
+}
+
+/* Estilo tipográfico para los enlaces del menú */
+.menu-principal li a {
+    text-decoration: none;
+    color: #333333;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 12px;
+    transition: color 0.3s ease;
+}
+
+/* Efecto al pasar el cursor (hover) usando el color turquesa corporativo */
+.menu-principal li a:hover {
+    color: #008b94;
+    border-bottom: 2px solid #008b94;
+}

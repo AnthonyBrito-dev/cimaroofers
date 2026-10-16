@@ -1,0 +1,46 @@
+{% extends "general/layout.html" %}
+{% load static %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/general/registro.css' %}">{% endblock %}
+
+{% block head_title %}Pagina de registro{% endblock %}
+
+{% block page_content %}
+    <div class="container container-registro-personalizado">
+        <h1 class="title-registro-personalizado">Regístrate</h1>
+        <form action="" method="post" class="form-registro-personalizado">
+            {% csrf_token %}
+            <div class="form-register">
+                <p class="campo-registro"><label>Nombre y Apellido</label>{{ form.first_name }}</p>
+                <p class="campo-registro"><label>Nombre de usuario</label>{{ form.username }}</p>
+                <p class="campo-registro"><label>Correo</label>{{ form.email }}</p>
+                
+                <!-- Contraseña con la opción de ver -->
+                <p class="campo-registro">
+                    <label>Contraseña</label>
+                    <div class="password-wrapper">
+                        {{ form.password }}
+                        <button type="button" class="btn-toggle-password" onclick="togglePassword(this)">Ver</button>
+                    </div>
+                </p>
+            </div>
+            <div class="container-boton-registro">
+                <button type="submit" class="boton-registro-personalizado">Registrarse</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Script rápido para alternar la visibilidad -->
+    <script>
+        function togglePassword(btn) {
+            const input = btn.previousElementSibling;
+            if (input.type === "password") {
+                input.type = "text";
+                btn.textContent = "Ocultar";
+            } else {
+                input.type = "password";
+                btn.textContent = "Ver";
+            }
+        }
+    </script>
+{% endblock %}

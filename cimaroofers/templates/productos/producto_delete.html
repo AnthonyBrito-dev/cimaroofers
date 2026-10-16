@@ -1,0 +1,18 @@
+{% extends "general/layout.html" %}
+{% load static %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/productos/eliminar_producto.css' %}">{% endblock %}
+
+{% block head_title %}Página Eliminar Producto{% endblock %}
+
+{% block page_content %}
+    <h1 class="title">¿Eliminar Producto {{object.nombre}}?</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form }}
+
+        <div class="container-boton">
+            <button class="boton-eliminar-producto">Eliminar</button>
+        </div>
+    </form>
+{% endblock %}

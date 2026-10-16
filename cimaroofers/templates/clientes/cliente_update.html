@@ -1,0 +1,24 @@
+{% extends "general/layout.html" %}
+{% load static %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/clientes/actualizar_cliente.css' %}">{% endblock %}
+
+{% block head_title %}Página Actualizacion de Cliente{% endblock %}
+
+{% block page_content %}
+    <h1 class="title-update-cliente">Actualizar Cliente</h1>
+
+    <div class="update-cliente-container">
+        <form method="post" class="form-update-cliente">
+            {% csrf_token %}
+
+            <div class="fields-actualizar-cliente">
+                {{ form.as_p }}
+            </div>
+            
+            <div class="acciones-update-form">
+                <button type="submit" class="boton-guardar-actualizacion">Guardar Cambios</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

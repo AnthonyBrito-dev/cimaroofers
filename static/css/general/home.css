@@ -1,0 +1,17 @@
+.title-home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1187B0, #0187B0);
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    font-size: 48px;
+    padding: 20px;
+    margin-bottom: 0;
+    margin-top: 0;
+    color: white;
+}
+
+.img-main { 
+    width: 100%; 
+    height: auto;
+}
