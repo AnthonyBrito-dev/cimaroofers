@@ -1,6 +1,6 @@
 {% load static %}
 <ul class="menu-principal">
-    <img src="{% static 'images/logo_cima.png' %}" alt="logo-cimaroofers" class="logo-img">
+    <img src="{% static 'images/logo_cima.PNG' %}" alt="logo-cimaroofers" class="logo-img">
     <li><a href="{% url 'home' %}">Home</a></li>
     <li><a href="{% url 'productos:producto_list' %}">Productos</a></li>
     {% if not request.user.is_authenticated %}
