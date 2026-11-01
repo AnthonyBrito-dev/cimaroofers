@@ -25,7 +25,7 @@ TEMPLATES_DIR = BASE_DIR / 'cimaroofers' / 'templates'
 SECRET_KEY = os.environ.get("SECRET_KEY", "django-insecure-local-dev-key-123")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = ["*"]
 
