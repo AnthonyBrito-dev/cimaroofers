@@ -1,13 +1,13 @@
 {% load static %}
 <ul class="menu-principal">
-    <img src="{% static 'images/logo_cima.png' %}" alt="logo-cimaroofers" class="logo-img">
+    <img src="{% static 'images/logo_cima.PNG' %}" alt="logo-cimaroofers" class="logo-img">
     <li><a href="{% url 'home' %}">Home</a></li>
     <li><a href="{% url 'productos:producto_list' %}">Productos</a></li>
     {% if not request.user.is_authenticated %}
         <li><a href="{% url 'login' %}">Login</a></li>
-        <li><a href="{% url 'register' %}">Registro</a></li>
     {% endif %}
     {% if request.user.is_authenticated %}
+        <li><a href="{% url 'register' %}">Registro</a></li>
         <li><a href="{% url 'clientes:cliente_list' %}">Clientes</a></li>
         <li><a href="{% url 'ventas:ventas_list' %}">Ventas</a></li>
         <li><a href="{% url 'ventas:ventas_create' %}">Crear Proforma</a></li>

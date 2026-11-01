@@ -8,6 +8,7 @@ from django.contrib.auth import login, authenticate, logout
 from django.shortcuts import HttpResponseRedirect
 from django.contrib.auth.decorators import login_required
 from .forms import UserRegisterForm, LoginForm
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 def home_view(request):
     return render(request, "general/home.html")
@@ -34,11 +35,12 @@ class LoginView(FormView):
             return super(LoginView, self).form_invalid(form)
 
 
-class RegisterView(CreateView):
+class RegisterView(LoginRequiredMixin, CreateView):
     template_name = "general/register.html"
     model = User
     success_url = reverse_lazy('login')
     form_class = UserRegisterForm
+    login_url = 'login'
 
     def form_valid(self, form):
         messages.add_message(self.request, messages.SUCCESS, "Usuario creado correctamente.")
