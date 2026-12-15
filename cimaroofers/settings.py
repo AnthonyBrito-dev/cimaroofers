@@ -28,6 +28,7 @@ SECRET_KEY = os.environ.get("SECRET_KEY", "django-insecure-local-dev-key-123")
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = ["*"]
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 
 # Application definition

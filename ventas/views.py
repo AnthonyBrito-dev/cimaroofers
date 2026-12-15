@@ -59,17 +59,30 @@ class VentasDeleteView(LoginRequiredMixin, DeleteView):
     login_url = 'login'
 
 
+from pathlib import Path
+from django.contrib.staticfiles import finders
 from django.shortcuts import get_object_or_404, HttpResponse
 from django.template.loader import render_to_string
 from django.contrib.auth.decorators import login_required
-from weasyprint import HTML
+from weasyprint import HTML, CSS
 
 @login_required(login_url='login')
 def proforma_pdf_view(request, pk):
+    """Genera el PDF de la proforma cargando CSS y logo directo desde disco."""
     venta = get_object_or_404(Venta, pk=pk)
-    html_string = render_to_string('general/proforma_pdf.html', {'venta': venta}, request=request)
-    pdf_file = HTML(string=html_string, base_url=request.build_absolute_uri('/')).write_pdf()
-    
+
+    css_path = finders.find('css/proforma.css')
+    logo_path = finders.find('images/logo_cima.PNG')
+    logo_uri = Path(logo_path).as_uri() if logo_path else ''
+
+    html_string = render_to_string(
+        'general/proforma_pdf.html',
+        {'venta': venta, 'logo_uri': logo_uri},
+        request=request,
+    )
+    stylesheets = [CSS(filename=css_path)] if css_path else []
+    pdf_file = HTML(string=html_string).write_pdf(stylesheets=stylesheets)
+
     response = HttpResponse(pdf_file, content_type='application/pdf')
     response['Content-Disposition'] = f'inline; filename="proforma_{venta.id}.pdf"'
     return response

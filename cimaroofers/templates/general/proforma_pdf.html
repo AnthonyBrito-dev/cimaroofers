@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <title>Proforma No. {{ venta.codigo_proforma }}</title>
-    <link rel="stylesheet" href="{% static 'css/proforma.css' %}">
 
 </head>
 <body>
@@ -28,7 +27,7 @@
                     <p>Tlfn: 096 024 3138</p>
                 </div>
                 <div class="company-logo-cell">
-                    <img src="{% static 'images/logo_cima.png' %}" alt="CIMA Roofers" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <img src="{% if logo_uri %}{{ logo_uri }}{% else %}{% static 'images/logo_cima.PNG' %}{% endif %}" alt="CIMA Roofers" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                     <div class="logo-fallback-wrapper">
                         <div class="logo-fallback"><span class="logo-fallback-c">C</span>IMA roofers</div>
                         <div class="logo-subtext">impermeabilización y techos</div>
